@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EFEFEA;font-family:'Inter',system-ui,sans-serif}
+  @keyframes kk-spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+
+<div style="padding:48px;display:flex;flex-direction:column;gap:36px;">
+
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:760px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#8A8A80;text-transform:uppercase;">Frame overview · Idea key #550</div>
+    <div style="font-size:26px;font-weight:800;color:#14170F;">KhumKa — Net income per shift calculator</div>
+    <div style="font-size:14px;color:#5B5B52;line-height:1.6;">Every screen and state of the working prototype, laid out separately for review. The interactive single-flow app lives in <code style="background:#E2E2DA;padding:2px 6px;border-radius:5px;">net-income-calculator.dc.html</code>. Palette: near-black + reflective lime green + off-white, high contrast. Type: Inter, bold weights, large tap targets. Full TH/EN language toggle — shown here in Thai by default, with one English reference frame.</div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;">
+
+    <!-- FRAME: Home populated -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">หน้าหลัก · Home — with saved shifts</div>
+      <div data-screen-label="Home" style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:30px;height:30px;border-radius:9px;background:#CBFF4D;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>
+            </div>
+            <div style="font-weight:800;font-size:17px;">KhumKa</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;background:#1F2621;border:1px solid rgba(255,255,255,0.08);color:#F4F6F2;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path></svg>
+            EN
+          </div>
+        </div>
+
+        <div style="padding:14px 20px 24px;display:flex;flex-direction:column;gap:20px;">
+          <div style="position:relative;border-radius:22px;overflow:hidden;height:120px;">
+            <img src="assets/route-night-banner.png" alt="Illustration: a delivery route crossing a night city skyline, marked with start and end pins" style="width:100%;height:100%;object-fit:cover;object-position:bottom;display:block;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(14,19,16,0.55), rgba(14,19,16,0.05));display:flex;align-items:flex-end;padding:14px 16px;">
+              <div style="font-size:16px;font-weight:800;color:#F4F6F2;text-shadow:0 2px 8px rgba(0,0,0,0.5);">รู้กำไรจริงทุกกะ ก่อนวางมือ</div>
+            </div>
+          </div>
+
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:13px;color:rgba(244,246,242,0.6);font-weight:600;">กำไรเฉลี่ยต่อชั่วโมง</div>
+            <div style="font-size:32px;font-weight:800;color:#CBFF4D;">฿&#8201;84<span style="font-size:15px;color:rgba(244,246,242,0.6);font-weight:600;"> /ชม.</span></div>
+            <div style="font-size:12.5px;color:rgba(244,246,242,0.5);">จากกะที่บันทึกแล้ว 6 กะ</div>
+          </div>
+
+          <button style="height:56px;border-radius:16px;background:#CBFF4D;border:none;color:#0E1310;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            เริ่มคำนวณกะนี้
+          </button>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-weight:700;font-size:15px;">กะล่าสุด</div>
+              <div style="color:#CBFF4D;font-weight:700;font-size:13px;">ดูทั้งหมด</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0006 · 4 ก.ค. 2569 · 20:41 น.</div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+                </div>
+                <div style="font-size:20px;font-weight:800;color:#CBFF4D;">฿&#8201;595</div>
+                <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">฿&#8201;92/ชม. · ฿&#8201;10.3/กม.</div>
+              </div>
+              <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0005 · 3 ก.ค. 2569 · 21:02 น.</div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+                </div>
+                <div style="font-size:20px;font-weight:800;color:#CBFF4D;">฿&#8201;448</div>
+                <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">฿&#8201;76/ชม. · ฿&#8201;7.9/กม.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:34px;height:34px;border-radius:10px;background:#1F2621;display:flex;align-items:center;justify-content:center;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#CBFF4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>
+              </div>
+              <div style="flex:1;font-weight:700;font-size:14.5px;">แจ้งเตือนสรุปผ่าน LINE</div>
+              <div style="width:46px;height:27px;border-radius:999px;background:#CBFF4D;position:relative;">
+                <div style="width:21px;height:21px;border-radius:999px;background:#F4F6F2;position:absolute;top:3px;left:22px;"></div>
+              </div>
+            </div>
+            <div style="font-size:12.5px;color:rgba(244,246,242,0.6);line-height:1.85;">เชื่อม LINE OA เพื่อรับสรุปกำไรทันทีที่บันทึกกะ (ไม่บังคับ)</div>
+          </div>
+        </div>
+
+        <div style="display:flex;padding:8px 12px;background:#171D19;border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;color:#CBFF4D;font-weight:700;font-size:11px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>หน้าหลัก
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;color:rgba(244,246,242,0.5);font-weight:600;font-size:11px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="11.5" x2="10" y2="11.5"></line><line x1="14" y1="11.5" x2="16" y2="11.5"></line><line x1="8" y1="15.5" x2="10" y2="15.5"></line><line x1="14" y1="15.5" x2="16" y2="15.5"></line></svg>คำนวณ
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;color:rgba(244,246,242,0.5);font-weight:600;font-size:11px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>ประวัติ
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAME: Home empty (EN reference) -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">สถานะว่าง · Empty state — Home (English reference)</div>
+      <div data-screen-label="Empty state" style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:30px;height:30px;border-radius:9px;background:#CBFF4D;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>
+            </div>
+            <div style="font-weight:800;font-size:17px;">KhumKa</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;background:#1F2621;border:1px solid rgba(255,255,255,0.08);color:#F4F6F2;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path></svg>
+            ไทย
+          </div>
+        </div>
+
+        <div style="padding:14px 20px 24px;display:flex;flex-direction:column;gap:20px;">
+          <div style="position:relative;border-radius:22px;overflow:hidden;height:120px;">
+            <img src="assets/route-night-banner.png" alt="Illustration: a delivery route crossing a night city skyline, marked with start and end pins" style="width:100%;height:100%;object-fit:cover;object-position:bottom;display:block;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(14,19,16,0.55), rgba(14,19,16,0.05));display:flex;align-items:flex-end;padding:14px 16px;">
+              <div style="font-size:16px;font-weight:800;color:#F4F6F2;text-shadow:0 2px 8px rgba(0,0,0,0.5);">Know your real profit before you clock out.</div>
+            </div>
+          </div>
+
+          <button style="height:56px;border-radius:16px;background:#CBFF4D;border:none;color:#0E1310;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Calculate your first shift
+          </button>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-weight:700;font-size:15px;">Recent shifts</div>
+            <div style="background:#171D19;border:1px dashed rgba(255,255,255,0.15);border-radius:20px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+              <div style="width:52px;height:52px;border-radius:14px;background:#1F2621;display:flex;align-items:center;justify-content:center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><circle cx="16" cy="14.3" r="1.1" fill="rgba(244,246,242,0.5)" stroke="none"></circle></svg>
+              </div>
+              <div style="font-weight:800;font-size:16px;">No shifts logged yet</div>
+              <div style="font-size:13.5px;color:rgba(244,246,242,0.6);line-height:1.85;max-width:260px;">Log your first shift to see if today paid off after fuel and vehicle wear.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAME: Calculate with validation error -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">หน้าคำนวณ · Calculate — with inline validation error</div>
+      <div data-screen-label="Calculate" style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;">
+        <div style="padding:20px 20px 6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:30px;height:30px;border-radius:9px;background:#CBFF4D;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>
+            </div>
+            <div style="font-weight:800;font-size:17px;">KhumKa</div>
+          </div>
+        </div>
+        <div style="padding:14px 20px 24px;display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <div style="font-size:20px;font-weight:800;">คำนวณกะนี้</div>
+            <div style="font-size:13.5px;color:rgba(244,246,242,0.6);line-height:1.7;margin-top:4px;">กรอกรายได้และค่าใช้จ่ายของกะนี้ ระบบคำนวณกำไรสุทธิให้ทันที</div>
+          </div>
+
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">รายได้รวมที่ได้รับ (บาท)</label>
+              <div style="width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0E1310;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;">850</div>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">ระยะทางขับรวม (กม.)</label>
+              <div style="width:100%;height:52px;border-radius:12px;border:1px solid #FF6B57;background:#0E1310;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;color:rgba(244,246,242,0.35);">0</div>
+              <div style="color:#FF6B57;font-size:12.5px;margin-top:6px;">ระยะทางต้องมากกว่า 0 กม.</div>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">ชั่วโมงทำงาน (ชม.)</label>
+              <div style="width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0E1310;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;">6.5</div>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">ค่าน้ำมัน/ค่าไฟที่จ่ายจริง (บาท)</label>
+              <div style="width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0E1310;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;">165</div>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">ค่าเสื่อมรถโดยประมาณ (บาท/กม.)</label>
+              <div style="width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0E1310;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;">1.20</div>
+              <div style="font-size:12px;color:rgba(244,246,242,0.5);margin-top:6px;line-height:1.7;">ประเมินจากค่าซ่อมบำรุงเฉลี่ย ปรับได้ตามรถของคุณ</div>
+            </div>
+          </div>
+
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:11.5px;color:rgba(244,246,242,0.55);font-weight:600;">กำไรสุทธิโดยประมาณ</div>
+              <div style="font-size:22px;font-weight:800;color:#CBFF4D;">฿&#8201;595</div>
+            </div>
+            <div style="height:50px;padding:0 20px;border-radius:14px;background:#CBFF4D;color:#0E1310;font-weight:800;font-size:14.5px;display:flex;align-items:center;">ดูสรุปกำไรสุทธิ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;">
+
+    <!-- FRAME: Summary profit -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">หน้าสรุปกะ · Shift summary — net profit</div>
+      <div data-screen-label="Shift summary" style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;">
+        <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:10px;background:#171D19;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"></polyline></svg>
+            </div>
+            <div style="font-size:18px;font-weight:800;">สรุปกะนี้</div>
+            <div style="margin-left:auto;font-size:11.5px;font-weight:700;color:#CBFF4D;background:rgba(203,255,77,0.14);padding:5px 10px;border-radius:999px;">บันทึกแล้ว</div>
+          </div>
+
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12.5px;font-weight:700;color:rgba(244,246,242,0.55);">กำไรสุทธิ</div>
+            <div style="font-size:40px;font-weight:800;color:#CBFF4D;line-height:1.1;">฿&#8201;595</div>
+            <div style="font-size:12.5px;font-weight:700;color:#CBFF4D;">สูงกว่าค่าเฉลี่ยของคุณ 9%</div>
+          </div>
+
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">รายได้รวม</span><span style="font-weight:700;">฿&#8201;850</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">หัก ค่าน้ำมัน/ค่าไฟ</span><span style="font-weight:700;color:#FF9E8F;">-฿&#8201;165</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">หัก ค่าเสื่อมรถ</span><span style="font-weight:700;color:#FF9E8F;">-฿&#8201;70</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">หัก ค่าใช้จ่ายอื่น</span><span style="font-weight:700;color:#FF9E8F;">-฿&#8201;20</span></div>
+            <div style="height:1px;background:rgba(255,255,255,0.1);"></div>
+            <div style="display:flex;justify-content:space-between;font-size:15.5px;"><span style="font-weight:800;">กำไรสุทธิ</span><span style="font-weight:800;color:#CBFF4D;">฿&#8201;595</span></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBFF4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5l3.5 2"></path></svg>
+              <div style="font-size:19px;font-weight:800;">฿&#8201;92</div>
+              <div style="font-size:12px;color:rgba(244,246,242,0.55);">ต่อชั่วโมง</div>
+            </div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBFF4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"></circle><path d="M12 21c4-4.5 7-8 7-11.5A7 7 0 0 0 5 9.5C5 13 8 16.5 12 21z"></path></svg>
+              <div style="font-size:19px;font-weight:800;">฿&#8201;10.3</div>
+              <div style="font-size:12px;color:rgba(244,246,242,0.55);">ต่อกิโลเมตร</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(244,246,242,0.5);">
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">กะ KK-0006</div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">4 ก.ค. 2569 · 20:41 น.</div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">58 กม.</div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">6.5 ชม.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+            <div style="height:50px;border-radius:14px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#F4F6F2;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><polyline points="7 11 12 16 17 11"></polyline><path d="M5 19h14"></path></svg>
+              ส่งออกสรุป (PDF)
+            </div>
+            <div style="height:48px;border-radius:14px;background:transparent;border:1px solid rgba(255,107,87,0.3);color:#FF9E8F;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
+              ลบกะนี้
+            </div>
+            <div style="color:rgba(244,246,242,0.65);font-weight:700;font-size:13.5px;text-decoration:underline;text-align:center;padding:6px;">เริ่มกะใหม่</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAME: Error state (export failed) -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">หน้าแสดงข้อผิดพลาด · Error state — export failed, retry available</div>
+      <div data-screen-label="Error state" style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;">
+        <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:10px;background:#171D19;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"></polyline></svg>
+            </div>
+            <div style="font-size:18px;font-weight:800;">สรุปกะนี้</div>
+          </div>
+
+          <div style="background:#241615;border:1px solid rgba(255,107,87,0.35);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FF6B57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18z"></path><line x1="12" y1="10" x2="12" y2="15"></line><circle cx="12" cy="17.5" r="0.9" fill="#FF6B57" stroke="none"></circle></svg>
+            <div style="font-weight:800;font-size:16px;">ส่งออกสรุปไม่สำเร็จ</div>
+            <div style="font-size:13.5px;color:rgba(244,246,242,0.65);line-height:1.85;">เครือข่ายขัดข้องชั่วคราว ลองอีกครั้งได้เลย ข้อมูลกะของคุณปลอดภัย ไม่มีอะไรหาย</div>
+            <div style="display:flex;gap:10px;margin-top:6px;width:100%;">
+              <div style="flex:1;height:48px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#F4F6F2;font-weight:700;display:flex;align-items:center;justify-content:center;">กลับไปหน้าสรุป</div>
+              <div style="flex:1;height:48px;border-radius:12px;background:#CBFF4D;color:#0E1310;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.2M20 12a8 8 0 0 1-14 5.2"></path><polyline points="18 4 18 7 15 7"></polyline><polyline points="6 20 6 17 9 17"></polyline></svg>
+                ลองอีกครั้ง
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:12px;color:#8A8A80;line-height:1.7;">Reached from the summary screen's "Export summary (PDF)" action — the first attempt always fails to demonstrate the retry path; the second attempt succeeds.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAME: History populated -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">ประวัติกะ · Shift history — all saved shifts</div>
+      <div data-screen-label="History" style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;">
+        <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:20px;font-weight:800;">ประวัติกะ</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0006 · 4 ก.ค. 2569 · 20:41 น.</div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+              </div>
+              <div style="font-size:20px;font-weight:800;color:#CBFF4D;">฿&#8201;595</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">฿&#8201;92/ชม. · ฿&#8201;10.3/กม.</div>
+            </div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0005 · 3 ก.ค. 2569 · 21:02 น.</div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+              </div>
+              <div style="font-size:20px;font-weight:800;color:#CBFF4D;">฿&#8201;448</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">฿&#8201;76/ชม. · ฿&#8201;7.9/กม.</div>
+            </div>
+            <div style="background:#241615;border:1px solid rgba(255,107,87,0.2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0004 · 2 ก.ค. 2569 · 19:15 น.</div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+              </div>
+              <div style="font-size:20px;font-weight:800;color:#FF9E8F;">-฿&#8201;35</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">-฿&#8201;6/ชม. · -฿&#8201;0.7/กม.</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#8A8A80;line-height:1.7;">Tapping any card opens the shift summary screen in read-only "saved" mode, with a delete action.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;">
+
+    <!-- FRAME: Desktop companion -->
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+      <div style="font-size:12.5px;font-weight:700;color:#5B5B52;">Desktop companion (≥1024px) — sidebar navigation replaces the bottom tab bar; cards reflow into a wider grid</div>
+      <div data-screen-label="Home desktop" style="border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.18);background:#0E1310;color:#F4F6F2;display:flex;max-width:1040px;">
+        <div style="width:220px;flex:none;background:#171D19;border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;padding:24px 16px;gap:26px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:30px;height:30px;border-radius:9px;background:#CBFF4D;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>
+            </div>
+            <div style="font-weight:800;font-size:15px;">KhumKa</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;background:rgba(203,255,77,0.14);color:#CBFF4D;font-weight:700;font-size:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>หน้าหลัก
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;color:rgba(244,246,242,0.6);font-weight:600;font-size:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line></svg>คำนวณ
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;color:rgba(244,246,242,0.6);font-weight:600;font-size:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>ประวัติ
+            </div>
+          </div>
+          <div style="margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;background:#1F2621;border:1px solid rgba(255,255,255,0.08);padding:10px;border-radius:12px;font-weight:700;font-size:12.5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path></svg>EN
+          </div>
+        </div>
+        <div style="flex:1;padding:28px 32px;">
+          <div style="font-weight:800;font-size:21px;margin-bottom:18px;">หน้าหลัก</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0006 · 4 ก.ค. 2569</div>
+              <div style="font-size:20px;font-weight:800;color:#CBFF4D;">฿&#8201;595</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">฿&#8201;92/ชม. · ฿&#8201;10.3/กม.</div>
+            </div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0005 · 3 ก.ค. 2569</div>
+              <div style="font-size:20px;font-weight:800;color:#CBFF4D;">฿&#8201;448</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">฿&#8201;76/ชม. · ฿&#8201;7.9/กม.</div>
+            </div>
+            <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">กะ KK-0004 · 2 ก.ค. 2569</div>
+              <div style="font-size:20px;font-weight:800;color:#FF9E8F;">-฿&#8201;35</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">-฿&#8201;6/ชม. · -฿&#8201;0.7/กม.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="font-size:12px;color:#8A8A80;line-height:1.8;max-width:760px;">All monetary figures are illustrative sample data. Icons are a custom inline-SVG line set (no emoji). Illustration: <code style="background:#E2E2DA;padding:2px 6px;border-radius:5px;">assets/route-night-banner.png</code>, generated for this project (night skyline + delivery route path).</div>
+
+</div>
+</x-dc>
+</body>
+</html>

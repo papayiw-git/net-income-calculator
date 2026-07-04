@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0}
+  input::placeholder{color:rgba(244,246,242,0.35)}
+  @keyframes kk-toast-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes kk-spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0E1310;color:#F4F6F2;font-family:'Inter',system-ui,sans-serif;display:flex;">
+
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+<div style="width:236px;flex:none;background:#171D19;border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;padding:26px 18px;gap:30px;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div style="width:34px;height:34px;border-radius:10px;background:#CBFF4D;display:flex;align-items:center;justify-content:center;flex:none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1310" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>
+    </div>
+    <div style="font-weight:800;font-size:17px;letter-spacing:-0.01em;">KhumKa</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:4px;">
+    <sc-if value="{{ navActiveHome }}"><button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:rgba(203,255,77,0.14);border:none;color:#CBFF4D;font-weight:700;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>{{ t.navHome }}</button></sc-if>
+    <sc-if value="{{ navInactiveHome }}"><button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:transparent;border:none;color:rgba(244,246,242,0.6);font-weight:600;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>{{ t.navHome }}</button></sc-if>
+
+    <sc-if value="{{ navActiveCalc }}"><button onClick="{{ goCalc }}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:rgba(203,255,77,0.14);border:none;color:#CBFF4D;font-weight:700;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="11.5" x2="10" y2="11.5"></line><line x1="14" y1="11.5" x2="16" y2="11.5"></line><line x1="8" y1="15.5" x2="10" y2="15.5"></line><line x1="14" y1="15.5" x2="16" y2="15.5"></line></svg>{{ t.navCalc }}</button></sc-if>
+    <sc-if value="{{ navInactiveCalc }}"><button onClick="{{ goCalc }}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:transparent;border:none;color:rgba(244,246,242,0.6);font-weight:600;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="11.5" x2="10" y2="11.5"></line><line x1="14" y1="11.5" x2="16" y2="11.5"></line><line x1="8" y1="15.5" x2="10" y2="15.5"></line><line x1="14" y1="15.5" x2="16" y2="15.5"></line></svg>{{ t.navCalc }}</button></sc-if>
+
+    <sc-if value="{{ navActiveHistory }}"><button onClick="{{ goHistory }}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:rgba(203,255,77,0.14);border:none;color:#CBFF4D;font-weight:700;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>{{ t.navHistory }}</button></sc-if>
+    <sc-if value="{{ navInactiveHistory }}"><button onClick="{{ goHistory }}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:transparent;border:none;color:rgba(244,246,242,0.6);font-weight:600;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>{{ t.navHistory }}</button></sc-if>
+  </div>
+
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;">
+    <button aria-label="{{ t.langSwitchLabel }}" onClick="{{ onToggleLang }}" style="display:flex;align-items:center;justify-content:center;gap:7px;background:#1F2621;border:1px solid rgba(255,255,255,0.08);color:#F4F6F2;padding:10px 12px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path></svg>
+      {{ langButtonLabel }}
+    </button>
+    <div style="font-size:11px;color:rgba(244,246,242,0.35);text-align:center;">Idea key #550</div>
+  </div>
+</div>
+</sc-if>
+
+<div style="flex:1;display:flex;flex-direction:column;min-height:100vh;position:relative;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 6px;max-width:760px;width:100%;margin:0 auto;">
+    <sc-if value="{{ isMobile }}">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:30px;height:30px;border-radius:9px;background:#CBFF4D;display:flex;align-items:center;justify-content:center;flex:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>
+        </div>
+        <div style="font-weight:800;font-size:17px;letter-spacing:-0.01em;">KhumKa</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}">
+      <div style="font-weight:800;font-size:21px;">{{ screenTitle }}</div>
+    </sc-if>
+    <sc-if value="{{ isMobile }}">
+      <button aria-label="{{ t.langSwitchLabel }}" onClick="{{ onToggleLang }}" style="display:flex;align-items:center;gap:6px;background:#1F2621;border:1px solid rgba(255,255,255,0.08);color:#F4F6F2;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path></svg>
+        {{ langButtonLabel }}
+      </button>
+    </sc-if>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:14px 20px 110px;max-width:760px;width:100%;margin:0 auto;">
+
+    <sc-if value="{{ screenIsHome }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Home" style="display:flex;flex-direction:column;gap:20px;">
+
+      <div style="position:relative;border-radius:22px;overflow:hidden;height:150px;">
+        <img src="assets/route-night-banner.png" alt="Illustration: a delivery route crossing a night city skyline, marked with start and end pins" style="width:100%;height:100%;object-fit:cover;object-position:bottom;display:block;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(14,19,16,0.55), rgba(14,19,16,0.05));display:flex;align-items:flex-end;padding:16px 18px;">
+          <div style="font-size:19px;font-weight:800;line-height:1.5;color:#F4F6F2;text-shadow:0 2px 8px rgba(0,0,0,0.5);">{{ t.tagline }}</div>
+        </div>
+      </div>
+
+      <sc-if value="{{ hasShifts }}">
+        <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:13px;color:rgba(244,246,242,0.6);font-weight:600;">{{ t.weekAvgLabel }}</div>
+          <div style="font-size:32px;font-weight:800;color:#CBFF4D;">{{ avgPerHourFmt }}<span style="font-size:15px;color:rgba(244,246,242,0.6);font-weight:600;"> {{ t.perHourUnit }}</span></div>
+          <div style="font-size:12.5px;color:rgba(244,246,242,0.5);">{{ basedOnShiftsText }}</div>
+        </div>
+      </sc-if>
+
+      <button onClick="{{ goCalc }}" style="height:58px;border-radius:16px;background:#CBFF4D;border:none;color:#0E1310;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        {{ ctaLabel }}
+      </button>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-weight:700;font-size:15px;">{{ t.homeSectionRecent }}</div>
+          <sc-if value="{{ hasMoreThanThree }}"><button onClick="{{ goHistory }}" style="background:none;border:none;color:#CBFF4D;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;">{{ t.viewAllHistory }}</button></sc-if>
+        </div>
+
+        <sc-if value="{{ hasShifts }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
+            <sc-for list="{{ recentShifts }}" as="s" hint-placeholder-count="2">
+              <button onClick="{{ s.onView }}" style="text-align:left;background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;color:inherit;font-family:inherit;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">{{ s.label }} · {{ s.dateFmt }}</div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+                </div>
+                <div style="font-size:20px;font-weight:800;color:{{ s.netColor }};">{{ s.netFmt }}</div>
+                <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">{{ s.perHourFmt }} {{ t.perHourUnit }} · {{ s.perKmFmt }} {{ t.perKmUnit }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ !hasShifts }}">
+          <div data-screen-label="Empty state" style="background:#171D19;border:1px dashed rgba(255,255,255,0.15);border-radius:20px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#1F2621;display:flex;align-items:center;justify-content:center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><circle cx="16" cy="14.3" r="1.1" fill="rgba(244,246,242,0.5)" stroke="none"></circle></svg>
+            </div>
+            <div style="font-weight:800;font-size:16px;">{{ t.homeEmptyTitle }}</div>
+            <div style="font-size:13.5px;color:rgba(244,246,242,0.6);line-height:1.85;max-width:280px;">{{ t.homeEmptySubtitle }}</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ showLineIntegration }}">
+      <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:10px;background:#1F2621;display:flex;align-items:center;justify-content:center;flex:none;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#CBFF4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:14.5px;">{{ t.lineSectionTitle }}</div>
+          </div>
+          <button aria-label="{{ t.lineToggleLabel }}" onClick="{{ onToggleLine }}" style="width:46px;height:27px;border-radius:999px;border:none;cursor:pointer;position:relative;background:{{ lineTrackColor }};flex:none;">
+            <div style="width:21px;height:21px;border-radius:999px;background:#F4F6F2;position:absolute;top:3px;left:{{ lineKnobLeft }};transition:left 0.15s ease;"></div>
+          </button>
+        </div>
+        <div style="font-size:12.5px;color:rgba(244,246,242,0.6);line-height:1.85;">{{ t.lineSectionDesc }}</div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ screenIsCalc }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Calculate" style="display:flex;flex-direction:column;gap:16px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;">{{ t.calcTitle }}</div>
+        <div style="font-size:13.5px;color:rgba(244,246,242,0.6);line-height:1.7;margin-top:4px;">{{ t.calcSubtitle }}</div>
+      </div>
+
+      <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:16px;">
+
+        <div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">{{ t.fieldIncome }}</label>
+          <input name="income" value="{{ form.income }}" onChange="{{ onFieldChange }}" inputmode="decimal" placeholder="850" style="width:100%;height:52px;border-radius:12px;border:1px solid {{ incomeBorder }};background:#0E1310;color:#F4F6F2;padding:0 14px;font-size:16px;font-weight:700;font-family:inherit;" />
+          <sc-if value="{{ fieldErrors.income }}"><div style="color:#FF6B57;font-size:12.5px;margin-top:6px;">{{ t.errIncome }}</div></sc-if>
+        </div>
+
+        <div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">{{ t.fieldDistance }}</label>
+          <input name="distance" value="{{ form.distance }}" onChange="{{ onFieldChange }}" inputmode="decimal" placeholder="58" style="width:100%;height:52px;border-radius:12px;border:1px solid {{ distanceBorder }};background:#0E1310;color:#F4F6F2;padding:0 14px;font-size:16px;font-weight:700;font-family:inherit;" />
+          <sc-if value="{{ fieldErrors.distance }}"><div style="color:#FF6B57;font-size:12.5px;margin-top:6px;">{{ t.errDistance }}</div></sc-if>
+        </div>
+
+        <div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">{{ t.fieldHours }}</label>
+          <input name="hours" value="{{ form.hours }}" onChange="{{ onFieldChange }}" inputmode="decimal" placeholder="6.5" style="width:100%;height:52px;border-radius:12px;border:1px solid {{ hoursBorder }};background:#0E1310;color:#F4F6F2;padding:0 14px;font-size:16px;font-weight:700;font-family:inherit;" />
+          <sc-if value="{{ fieldErrors.hours }}"><div style="color:#FF6B57;font-size:12.5px;margin-top:6px;">{{ t.errHours }}</div></sc-if>
+        </div>
+
+        <div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">{{ t.fieldFuel }}</label>
+          <input name="fuel" value="{{ form.fuel }}" onChange="{{ onFieldChange }}" inputmode="decimal" placeholder="165" style="width:100%;height:52px;border-radius:12px;border:1px solid {{ fuelBorder }};background:#0E1310;color:#F4F6F2;padding:0 14px;font-size:16px;font-weight:700;font-family:inherit;" />
+          <sc-if value="{{ fieldErrors.fuel }}"><div style="color:#FF6B57;font-size:12.5px;margin-top:6px;">{{ t.errFuel }}</div></sc-if>
+        </div>
+
+        <div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">{{ t.fieldDepRate }}</label>
+          <input name="depRate" value="{{ form.depRate }}" onChange="{{ onFieldChange }}" inputmode="decimal" placeholder="1.20" style="width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0E1310;color:#F4F6F2;padding:0 14px;font-size:16px;font-weight:700;font-family:inherit;" />
+          <div style="font-size:12px;color:rgba(244,246,242,0.5);margin-top:6px;line-height:1.7;">{{ t.fieldDepHelper }}</div>
+        </div>
+
+        <div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">{{ t.fieldOther }}</label>
+          <input name="other" value="{{ form.other }}" onChange="{{ onFieldChange }}" inputmode="decimal" placeholder="20" style="width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:#0E1310;color:#F4F6F2;padding:0 14px;font-size:16px;font-weight:700;font-family:inherit;" />
+        </div>
+      </div>
+
+      <div style="position:sticky;bottom:12px;background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,0.45);">
+        <div>
+          <div style="font-size:11.5px;color:rgba(244,246,242,0.55);font-weight:600;">{{ t.previewLabel }}</div>
+          <div style="font-size:22px;font-weight:800;color:{{ previewColor }};">{{ previewNetFmt }}</div>
+        </div>
+        <button onClick="{{ onSubmitCalc }}" style="height:50px;padding:0 20px;border-radius:14px;background:#CBFF4D;border:none;color:#0E1310;font-weight:800;font-size:14.5px;cursor:pointer;white-space:nowrap;font-family:inherit;">{{ t.ctaSeeSummary }}</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ screenIsSummary }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Shift summary" style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button aria-label="{{ t.back }}" onClick="{{ onBackFromSummary }}" style="width:36px;height:36px;border-radius:10px;background:#171D19;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#F4F6F2;flex:none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"></polyline></svg>
+        </button>
+        <div style="font-size:18px;font-weight:800;">{{ t.summaryTitle }}</div>
+        <sc-if value="{{ activeRecordSaved }}"><div style="margin-left:auto;font-size:11.5px;font-weight:700;color:#CBFF4D;background:rgba(203,255,77,0.14);padding:5px 10px;border-radius:999px;">{{ t.detailBadgeSaved }}</div></sc-if>
+      </div>
+
+      <sc-if value="{{ exportIsError }}">
+        <div data-screen-label="Error state" style="background:#241615;border:1px solid rgba(255,107,87,0.35);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FF6B57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18z"></path><line x1="12" y1="10" x2="12" y2="15"></line><circle cx="12" cy="17.5" r="0.9" fill="#FF6B57" stroke="none"></circle></svg>
+          <div style="font-weight:800;font-size:16px;">{{ t.exportErrorTitle }}</div>
+          <div style="font-size:13.5px;color:rgba(244,246,242,0.65);line-height:1.85;">{{ t.exportErrorSubtitle }}</div>
+          <div style="display:flex;gap:10px;margin-top:6px;width:100%;">
+            <button onClick="{{ onBackFromError }}" style="flex:1;height:48px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#F4F6F2;font-weight:700;cursor:pointer;font-family:inherit;">{{ t.btnBackToSummary }}</button>
+            <button onClick="{{ onRetryExport }}" style="flex:1;height:48px;border-radius:12px;background:#CBFF4D;border:none;color:#0E1310;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.2M20 12a8 8 0 0 1-14 5.2"></path><polyline points="18 4 18 7 15 7"></polyline><polyline points="6 20 6 17 9 17"></polyline></svg>
+              {{ t.btnRetry }}
+            </button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ exportIsNotError }}">
+        <div style="background:{{ heroBg }};border:1px solid {{ heroBorder }};border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:12.5px;font-weight:700;color:rgba(244,246,242,0.55);">{{ t.netProfit }}</div>
+          <div style="font-size:40px;font-weight:800;color:{{ heroColor }};line-height:1.1;">{{ activeRecord.netFmt }}</div>
+          <sc-if value="{{ compareBadgeText }}"><div style="font-size:12.5px;font-weight:700;color:{{ compareColor }};">{{ compareBadgeText }}</div></sc-if>
+          <sc-if value="{{ isLoss }}"><div style="margin-top:8px;background:rgba(255,107,87,0.12);border:1px solid rgba(255,107,87,0.3);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.85;color:#FFB3A6;">{{ t.lossWarning }}</div></sc-if>
+        </div>
+
+        <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">{{ t.breakdownIncome }}</span><span style="font-weight:700;">{{ activeRecord.incomeFmt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">{{ t.breakdownFuel }}</span><span style="font-weight:700;color:#FF9E8F;">-{{ activeRecord.fuelFmt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">{{ t.breakdownDep }}</span><span style="font-weight:700;color:#FF9E8F;">-{{ activeRecord.depCostFmt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:rgba(244,246,242,0.65);">{{ t.breakdownOther }}</span><span style="font-weight:700;color:#FF9E8F;">-{{ activeRecord.otherFmt }}</span></div>
+          <div style="height:1px;background:rgba(255,255,255,0.1);"></div>
+          <div style="display:flex;justify-content:space-between;font-size:15.5px;"><span style="font-weight:800;">{{ t.netProfit }}</span><span style="font-weight:800;color:{{ heroColor }};">{{ activeRecord.netFmt }}</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBFF4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5l3.5 2"></path></svg>
+            <div style="font-size:19px;font-weight:800;">{{ activeRecord.perHourFmt }}</div>
+            <div style="font-size:12px;color:rgba(244,246,242,0.55);">{{ t.perHour }}</div>
+          </div>
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBFF4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"></circle><path d="M12 21c4-4.5 7-8 7-11.5A7 7 0 0 0 5 9.5C5 13 8 16.5 12 21z"></path></svg>
+            <div style="font-size:19px;font-weight:800;">{{ activeRecord.perKmFmt }}</div>
+            <div style="font-size:12px;color:rgba(244,246,242,0.55);">{{ t.perKm }}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(244,246,242,0.5);">
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">{{ activeRecord.label }}</div>
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">{{ activeRecord.dateFmt }}</div>
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">{{ activeRecord.distance }} {{ t.kmUnit }}</div>
+          <div style="background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 12px;">{{ activeRecord.hours }} {{ t.hoursUnit }}</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+          <sc-if value="{{ !activeRecordSaved }}">
+            <button onClick="{{ onSaveShift }}" style="height:54px;border-radius:14px;background:#CBFF4D;border:none;color:#0E1310;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg>
+              {{ t.btnSave }}
+            </button>
+          </sc-if>
+
+          <button onClick="{{ onExport }}" style="height:50px;border-radius:14px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#F4F6F2;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit;">
+            <sc-if value="{{ exportIsLoading }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="animation:kk-spin 0.8s linear infinite;"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></sc-if>
+            <sc-if value="{{ !exportIsLoading }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><polyline points="7 11 12 16 17 11"></polyline><path d="M5 19h14"></path></svg></sc-if>
+            {{ exportBtnLabel }}
+          </button>
+
+          <sc-if value="{{ activeRecordSaved }}">
+            <button onClick="{{ onDeleteRecord }}" style="height:48px;border-radius:14px;background:transparent;border:1px solid rgba(255,107,87,0.3);color:#FF9E8F;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
+              {{ t.deleteBtn }}
+            </button>
+          </sc-if>
+
+          <button onClick="{{ onStartNew }}" style="background:none;border:none;color:rgba(244,246,242,0.65);font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:6px;font-family:inherit;">{{ t.btnNewShift }}</button>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ screenIsHistory }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="History" style="display:flex;flex-direction:column;gap:16px;">
+      <div style="font-size:20px;font-weight:800;">{{ t.historyTitle }}</div>
+      <sc-if value="{{ hasShifts }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
+          <sc-for list="{{ allShiftsDisplay }}" as="s" hint-placeholder-count="3">
+            <button onClick="{{ s.onView }}" style="text-align:left;background:#171D19;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;color:inherit;font-family:inherit;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="font-size:12px;color:rgba(244,246,242,0.55);font-weight:600;">{{ s.label }} · {{ s.dateFmt }}</div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+              </div>
+              <div style="font-size:20px;font-weight:800;color:{{ s.netColor }};">{{ s.netFmt }}</div>
+              <div style="font-size:12.5px;color:rgba(244,246,242,0.6);">{{ s.perHourFmt }} {{ t.perHourUnit }} · {{ s.perKmFmt }} {{ t.perKmUnit }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ !hasShifts }}">
+        <div data-screen-label="Empty state" style="background:#171D19;border:1px dashed rgba(255,255,255,0.15);border-radius:20px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+          <div style="width:52px;height:52px;border-radius:14px;background:#1F2621;display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,242,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>
+          </div>
+          <div style="font-weight:800;font-size:16px;">{{ t.homeEmptyTitle }}</div>
+          <div style="font-size:13.5px;color:rgba(244,246,242,0.6);line-height:1.85;max-width:280px;">{{ t.historyEmptySubtitle }}</div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ isMobile }}">
+  <div style="position:sticky;bottom:0;background:#171D19;border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:8px 12px calc(env(safe-area-inset-bottom, 0px) + 8px);gap:4px;">
+    <sc-if value="{{ navActiveHome }}"><button onClick="{{ goHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:none;border:none;color:#CBFF4D;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>{{ t.navHome }}</button></sc-if>
+    <sc-if value="{{ navInactiveHome }}"><button onClick="{{ goHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:none;border:none;color:rgba(244,246,242,0.5);font-weight:600;font-size:11px;cursor:pointer;font-family:inherit;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"></path><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"></path></svg>{{ t.navHome }}</button></sc-if>
+
+    <sc-if value="{{ navActiveCalc }}"><button onClick="{{ goCalc }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:none;border:none;color:#CBFF4D;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="11.5" x2="10" y2="11.5"></line><line x1="14" y1="11.5" x2="16" y2="11.5"></line><line x1="8" y1="15.5" x2="10" y2="15.5"></line><line x1="14" y1="15.5" x2="16" y2="15.5"></line></svg>{{ t.navCalc }}</button></sc-if>
+    <sc-if value="{{ navInactiveCalc }}"><button onClick="{{ goCalc }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:none;border:none;color:rgba(244,246,242,0.5);font-weight:600;font-size:11px;cursor:pointer;font-family:inherit;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="11.5" x2="10" y2="11.5"></line><line x1="14" y1="11.5" x2="16" y2="11.5"></line><line x1="8" y1="15.5" x2="10" y2="15.5"></line><line x1="14" y1="15.5" x2="16" y2="15.5"></line></svg>{{ t.navCalc }}</button></sc-if>
+
+    <sc-if value="{{ navActiveHistory }}"><button onClick="{{ goHistory }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:none;border:none;color:#CBFF4D;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>{{ t.navHistory }}</button></sc-if>
+    <sc-if value="{{ navInactiveHistory }}"><button onClick="{{ goHistory }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:none;border:none;color:rgba(244,246,242,0.5);font-weight:600;font-size:11px;cursor:pointer;font-family:inherit;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="19" y2="7"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="17" x2="14" y2="17"></line></svg>{{ t.navHistory }}</button></sc-if>
+  </div>
+  </sc-if>
+
+</div>
+
+<sc-if value="{{ toast }}">
+  <div style="position:fixed;left:50%;bottom:{{ toastBottom }};transform:translateX(-50%);background:#F4F6F2;color:#0E1310;font-weight:700;font-size:13.5px;padding:13px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.4);animation:kk-toast-in 0.25s ease;max-width:90vw;text-align:center;z-index:50;">{{ toast }}</div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: {&quot;width&quot;: 430, &quot;height&quot;: 900},
+  &quot;lang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;th&quot;, &quot;options&quot;: [&quot;th&quot;, &quot;en&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Behavior&quot;},
+  &quot;depreciationRateDefault&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 1.2, &quot;min&quot;: 0.5, &quot;max&quot;: 3, &quot;step&quot;: 0.1, &quot;unit&quot;: &quot;THB/km&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Behavior&quot;},
+  &quot;showLineIntegration&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Behavior&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    lang: (typeof localStorage !== 'undefined' && localStorage.getItem('kk_lang')) || (this.props && this.props.lang) || 'th',
+    isDesktop: typeof window !== 'undefined' ? window.innerWidth >= 1024 : false,
+    screen: 'home',
+    cameFrom: 'calc',
+    form: { income: '850', distance: '58', hours: '6.5', fuel: '165', depRate: '', other: '20' },
+    fieldErrors: {},
+    shifts: this.loadShifts(),
+    nextIdNum: parseInt((typeof localStorage !== 'undefined' && localStorage.getItem('kk_next_id')) || '1', 10),
+    activeRecord: null,
+    activeRecordSaved: false,
+    exportState: 'idle',
+    exportAttempt: 0,
+    lineConnected: (typeof localStorage !== 'undefined' && localStorage.getItem('kk_line') === '1') || false,
+    toast: null,
+  };
+
+  loadShifts() {
+    try {
+      return JSON.parse((typeof localStorage !== 'undefined' && localStorage.getItem('kk_shifts')) || '[]');
+    } catch (e) { return []; }
+  }
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ isDesktop: window.innerWidth >= 1024 });
+    window.addEventListener('resize', this._onResize);
+    if (!this.state.form.depRate) {
+      const def = (this.props && this.props.depreciationRateDefault) || 1.2;
+      this.setState(s => ({ form: { ...s.form, depRate: String(def) } }));
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    clearTimeout(this._toastTimer);
+  }
+
+  persist(shifts, nextId) {
+    try {
+      localStorage.setItem('kk_shifts', JSON.stringify(shifts));
+      localStorage.setItem('kk_next_id', String(nextId));
+    } catch (e) {}
+  }
+
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => this.setState({ toast: null }), 2600);
+  }
+
+  T() {
+    return {
+      th: {
+        navHome: 'หน้าหลัก', navCalc: 'คำนวณ', navHistory: 'ประวัติ',
+        tagline: 'รู้กำไรจริงทุกกะ ก่อนวางมือ',
+        weekAvgLabel: 'กำไรเฉลี่ยต่อชั่วโมง',
+        perHourUnit: '/ชม.', perKmUnit: '/กม.', kmUnit: 'กม.', hoursUnit: 'ชม.',
+        ctaStart: 'เริ่มคำนวณกะนี้', ctaStartFirst: 'เริ่มคำนวณกะแรก',
+        homeSectionRecent: 'กะล่าสุด', viewAllHistory: 'ดูทั้งหมด',
+        homeEmptyTitle: 'ยังไม่มีกะที่บันทึก', homeEmptySubtitle: 'เริ่มกะแรกเพื่อดูว่าวันนี้คุ้มแค่ไหน หลังหักค่าน้ำมันและค่าเสื่อมรถแล้ว',
+        historyEmptySubtitle: 'กะที่คุณคำนวณและบันทึกจะแสดงที่นี่ พร้อมกำไรสุทธิของแต่ละกะ',
+        lineSectionTitle: 'แจ้งเตือนสรุปผ่าน LINE', lineSectionDesc: 'เชื่อม LINE OA เพื่อรับสรุปกำไรทันทีที่บันทึกกะ (ไม่บังคับ)',
+        lineConnectedToast: 'เชื่อมต่อ LINE แล้ว จะได้รับสรุปกะทาง LINE', lineDisconnectedToast: 'ยกเลิกการแจ้งเตือนผ่าน LINE แล้ว',
+        calcTitle: 'คำนวณกะนี้', calcSubtitle: 'กรอกรายได้และค่าใช้จ่ายของกะนี้ ระบบคำนวณกำไรสุทธิให้ทันที',
+        fieldIncome: 'รายได้รวมที่ได้รับ (บาท)', fieldDistance: 'ระยะทางขับรวม (กม.)', fieldHours: 'ชั่วโมงทำงาน (ชม.)',
+        fieldFuel: 'ค่าน้ำมัน/ค่าไฟที่จ่ายจริง (บาท)', fieldDepRate: 'ค่าเสื่อมรถโดยประมาณ (บาท/กม.)',
+        fieldDepHelper: 'ประเมินจากค่าซ่อมบำรุงเฉลี่ย ปรับได้ตามรถของคุณ', fieldOther: 'ค่าใช้จ่ายอื่น (บาท) · ถ้ามี',
+        previewLabel: 'กำไรสุทธิโดยประมาณ', ctaSeeSummary: 'ดูสรุปกำไรสุทธิ',
+        errIncome: 'กรอกรายได้รวมก่อนคำนวณ', errDistance: 'ระยะทางต้องมากกว่า 0 กม.', errHours: 'ชั่วโมงทำงานต้องมากกว่า 0', errFuel: 'ค่าน้ำมันห้ามติดลบ',
+        summaryTitle: 'สรุปกะนี้', back: 'ย้อนกลับ', detailBadgeSaved: 'บันทึกแล้ว',
+        exportErrorTitle: 'ส่งออกสรุปไม่สำเร็จ', exportErrorSubtitle: 'เครือข่ายขัดข้องชั่วคราว ลองอีกครั้งได้เลย ข้อมูลกะของคุณปลอดภัย ไม่มีอะไรหาย',
+        btnBackToSummary: 'กลับไปหน้าสรุป', btnRetry: 'ลองอีกครั้ง',
+        netProfit: 'กำไรสุทธิ', breakdownIncome: 'รายได้รวม', breakdownFuel: 'หัก ค่าน้ำมัน/ค่าไฟ', breakdownDep: 'หัก ค่าเสื่อมรถ', breakdownOther: 'หัก ค่าใช้จ่ายอื่น',
+        perHour: 'ต่อชั่วโมง', perKm: 'ต่อกิโลเมตร',
+        lossWarning: 'กะนี้ขาดทุน — ค่าใช้จ่ายมากกว่ารายได้ ลองตรวจสอบค่าน้ำมันหรือระยะทางอีกครั้ง',
+        btnSave: 'บันทึกกะนี้', btnExport: 'ส่งออกสรุป (PDF)', loadingExport: 'กำลังส่งออก...',
+        deleteBtn: 'ลบกะนี้', btnNewShift: 'เริ่มกะใหม่',
+        toastSaved: 'บันทึกกะสำเร็จ · เพิ่มในประวัติแล้ว', toastLineSent: 'ส่งสรุปไปที่ LINE แล้ว',
+        exportSuccessToast: 'ส่งออกสำเร็จ · บันทึกไฟล์ในเครื่องแล้ว', deleteConfirmToast: 'ลบกะแล้ว',
+        historyTitle: 'ประวัติกะ', recordPrefix: 'กะ', langSwitchLabel: 'เปลี่ยนภาษา',
+      },
+      en: {
+        navHome: 'Home', navCalc: 'Calculate', navHistory: 'History',
+        tagline: 'Know your real profit before you clock out.',
+        weekAvgLabel: 'Avg profit per hour',
+        perHourUnit: '/hr', perKmUnit: '/km', kmUnit: 'km', hoursUnit: 'h',
+        ctaStart: 'Calculate this shift', ctaStartFirst: 'Calculate your first shift',
+        homeSectionRecent: 'Recent shifts', viewAllHistory: 'View all',
+        homeEmptyTitle: 'No shifts logged yet', homeEmptySubtitle: 'Log your first shift to see if today paid off after fuel and vehicle wear.',
+        historyEmptySubtitle: 'Shifts you calculate and save will show up here, with net profit for each.',
+        lineSectionTitle: 'Notify summary via LINE', lineSectionDesc: 'Connect LINE OA to get your profit summary the moment you save a shift (optional).',
+        lineConnectedToast: 'LINE connected — summaries will be sent there', lineDisconnectedToast: 'LINE notifications turned off',
+        calcTitle: 'Calculate this shift', calcSubtitle: "Enter this shift's earnings and costs — we'll work out your real profit instantly.",
+        fieldIncome: 'Total earnings (THB)', fieldDistance: 'Distance driven (km)', fieldHours: 'Hours worked',
+        fieldFuel: 'Fuel / charging cost (THB)', fieldDepRate: 'Estimated vehicle wear (THB/km)',
+        fieldDepHelper: 'Based on average maintenance cost — adjust to match your vehicle.', fieldOther: 'Other costs (THB) · optional',
+        previewLabel: 'Estimated net profit', ctaSeeSummary: 'See net profit summary',
+        errIncome: 'Enter total earnings first', errDistance: 'Distance must be more than 0 km', errHours: 'Hours worked must be more than 0', errFuel: 'Fuel cost cannot be negative',
+        summaryTitle: 'Shift summary', back: 'Back', detailBadgeSaved: 'Saved',
+        exportErrorTitle: 'Export failed', exportErrorSubtitle: 'Temporary network hiccup — try again. Your shift data is safe, nothing was lost.',
+        btnBackToSummary: 'Back to summary', btnRetry: 'Try again',
+        netProfit: 'Net profit', breakdownIncome: 'Total earnings', breakdownFuel: 'Less fuel / charging', breakdownDep: 'Less vehicle wear', breakdownOther: 'Less other costs',
+        perHour: 'Per hour', perKm: 'Per km',
+        lossWarning: 'This shift ran at a loss — costs were higher than earnings. Double-check fuel cost or distance.',
+        btnSave: 'Save this shift', btnExport: 'Export summary (PDF)', loadingExport: 'Exporting...',
+        deleteBtn: 'Delete this shift', btnNewShift: 'Start a new shift',
+        toastSaved: 'Shift saved · added to history', toastLineSent: 'Summary sent to LINE',
+        exportSuccessToast: 'Exported · file saved to this device', deleteConfirmToast: 'Shift deleted',
+        historyTitle: 'Shift history', recordPrefix: 'Shift', langSwitchLabel: 'Switch language',
+      },
+    };
+  }
+
+  fmtBaht(n) {
+    const r = Math.round(n);
+    return (r < 0 ? '-' : '') + '\u0e3f\u2009' + Math.abs(r).toLocaleString('en-US');
+  }
+
+  fmtDate(ts, lang) {
+    const d = new Date(ts);
+    if (lang === 'th') {
+      const datePart = new Intl.DateTimeFormat('th-TH-u-ca-buddhist', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+      const timePart = d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      return datePart + ' · ' + timePart + ' น.';
+    }
+    const datePart = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+    const timePart = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    return datePart + ' · ' + timePart;
+  }
+
+  computeFromForm(form) {
+    const income = parseFloat(form.income) || 0;
+    const distance = parseFloat(form.distance) || 0;
+    const hours = parseFloat(form.hours) || 0;
+    const fuel = parseFloat(form.fuel) || 0;
+    const depRate = parseFloat(form.depRate) || 0;
+    const other = parseFloat(form.other) || 0;
+    const depCost = distance * depRate;
+    const totalCost = fuel + depCost + other;
+    const net = income - totalCost;
+    const perHour = hours > 0 ? net / hours : 0;
+    const perKm = distance > 0 ? net / distance : 0;
+    return { income, distance, hours, fuel, depRate, other, depCost, totalCost, net, perHour, perKm };
+  }
+
+  validateForm(form) {
+    const errs = {};
+    if (!form.income || parseFloat(form.income) <= 0) errs.income = true;
+    if (!form.distance || parseFloat(form.distance) <= 0) errs.distance = true;
+    if (!form.hours || parseFloat(form.hours) <= 0) errs.hours = true;
+    if (form.fuel !== '' && parseFloat(form.fuel) < 0) errs.fuel = true;
+    return errs;
+  }
+
+  onFieldChange = (e) => {
+    const { name, value } = e.target;
+    this.setState(s => ({ form: { ...s.form, [name]: value } }));
+  };
+
+  onSubmitCalc = () => {
+    const errs = this.validateForm(this.state.form);
+    if (Object.keys(errs).length) { this.setState({ fieldErrors: errs }); return; }
+    const computed = this.computeFromForm(this.state.form);
+    const record = { id: 'KK-' + String(this.state.nextIdNum).padStart(4, '0'), ts: Date.now(), ...computed };
+    this.setState({ activeRecord: record, activeRecordSaved: false, screen: 'summary', cameFrom: 'calc', fieldErrors: {}, exportState: 'idle', exportAttempt: 0 });
+  };
+
+  onSaveShift = () => {
+    const rec = this.state.activeRecord;
+    if (!rec || this.state.activeRecordSaved) return;
+    const shifts = [rec, ...this.state.shifts];
+    const nextId = this.state.nextIdNum + 1;
+    this.persist(shifts, nextId);
+    this.setState({ shifts, nextIdNum: nextId, activeRecordSaved: true });
+    this.showToast(this.T()[this.state.lang].toastSaved);
+    if (this.state.lineConnected) {
+      setTimeout(() => this.showToast(this.T()[this.state.lang].toastLineSent), 1400);
+    }
+  };
+
+  onStartNew = () => {
+    this.setState({ screen: 'calc', activeRecord: null, activeRecordSaved: false, exportState: 'idle', exportAttempt: 0, fieldErrors: {} });
+  };
+
+  goHome = () => this.setState({ screen: 'home' });
+  goCalc = () => this.setState({ screen: 'calc', fieldErrors: {} });
+  goHistory = () => this.setState({ screen: 'history' });
+
+  viewRecord(rec) {
+    this.setState({ activeRecord: { ...rec }, activeRecordSaved: true, screen: 'summary', cameFrom: 'history', exportState: 'idle', exportAttempt: 0 });
+  }
+
+  onBackFromSummary = () => {
+    this.setState({ screen: this.state.cameFrom === 'history' ? 'history' : 'home' });
+  };
+
+  onDeleteRecord = () => {
+    const id = this.state.activeRecord.id;
+    const shifts = this.state.shifts.filter(s => s.id !== id);
+    this.persist(shifts, this.state.nextIdNum);
+    this.setState({ shifts, screen: 'history', activeRecord: null });
+    this.showToast(this.T()[this.state.lang].deleteConfirmToast);
+  };
+
+  onToggleLang = () => {
+    const lang = this.state.lang === 'th' ? 'en' : 'th';
+    try { localStorage.setItem('kk_lang', lang); } catch (e) {}
+    this.setState({ lang });
+  };
+
+  onToggleLine = () => {
+    const v = !this.state.lineConnected;
+    try { localStorage.setItem('kk_line', v ? '1' : '0'); } catch (e) {}
+    this.setState({ lineConnected: v });
+    this.showToast(v ? this.T()[this.state.lang].lineConnectedToast : this.T()[this.state.lang].lineDisconnectedToast);
+  };
+
+  onExport = () => {
+    this.setState({ exportState: 'loading' });
+    setTimeout(() => {
+      const attempt = this.state.exportAttempt + 1;
+      if (attempt < 2) {
+        this.setState({ exportState: 'error', exportAttempt: attempt });
+      } else {
+        this.setState({ exportState: 'success', exportAttempt: attempt });
+        this.showToast(this.T()[this.state.lang].exportSuccessToast);
+        setTimeout(() => this.setState({ exportState: 'idle' }), 1600);
+      }
+    }, 900);
+  };
+
+  onRetryExport = () => this.onExport();
+  onBackFromError = () => this.setState({ exportState: 'idle' });
+
+  renderVals() {
+    const lang = this.state.lang;
+    const t = this.T()[lang];
+    const isDesktop = this.state.isDesktop;
+    const showLineIntegration = (this.props && this.props.showLineIntegration) !== false;
+
+    const screen = this.state.screen;
+    const screenIsHome = screen === 'home';
+    const screenIsCalc = screen === 'calc';
+    const screenIsSummary = screen === 'summary';
+    const screenIsHistory = screen === 'history';
+
+    const screenTitles = { home: t.navHome, calc: t.navCalc, summary: t.summaryTitle, history: t.navHistory };
+
+    const shifts = this.state.shifts;
+    const hasShifts = shifts.length > 0;
+    const hasMoreThanThree = shifts.length > 3;
+
+    const decorate = (s) => ({
+      ...s,
+      label: t.recordPrefix + ' ' + s.id,
+      dateFmt: this.fmtDate(s.ts, lang),
+      netFmt: this.fmtBaht(s.net),
+      netColor: s.net < 0 ? '#FF9E8F' : '#CBFF4D',
+      perHourFmt: this.fmtBaht(s.perHour),
+      perKmFmt: this.fmtBaht(s.perKm),
+      incomeFmt: this.fmtBaht(s.income),
+      fuelFmt: this.fmtBaht(s.fuel),
+      depCostFmt: this.fmtBaht(s.depCost),
+      otherFmt: this.fmtBaht(s.other),
+      onView: () => this.viewRecord(s),
+    });
+
+    const recentShifts = shifts.slice(0, 3).map(decorate);
+    const allShiftsDisplay = shifts.map(decorate);
+
+    const avgPerHour = hasShifts ? shifts.reduce((a, s) => a + s.perHour, 0) / shifts.length : 0;
+    const basedOnShiftsText = lang === 'th' ? `จากกะที่บันทึกแล้ว ${shifts.length} กะ` : `Based on ${shifts.length} saved shift${shifts.length === 1 ? '' : 's'}`;
+
+    const form = this.state.form;
+    const preview = this.computeFromForm(form);
+    const previewColor = preview.net < 0 ? '#FF6B57' : '#CBFF4D';
+
+    const fieldErrors = this.state.fieldErrors;
+    const errBorder = (key) => fieldErrors[key] ? '#FF6B57' : 'rgba(255,255,255,0.1)';
+
+    const activeRecordRaw = this.state.activeRecord;
+    let activeRecord = null, heroColor = '#CBFF4D', heroBg = '#171D19', heroBorder = 'rgba(255,255,255,0.08)', isLoss = false;
+    let compareBadgeText = null, compareColor = '#CBFF4D';
+    if (activeRecordRaw) {
+      activeRecord = decorate(activeRecordRaw);
+      isLoss = activeRecordRaw.net < 0;
+      heroColor = isLoss ? '#FF6B57' : '#CBFF4D';
+      heroBg = isLoss ? '#241615' : '#171D19';
+      heroBorder = isLoss ? 'rgba(255,107,87,0.3)' : 'rgba(255,255,255,0.08)';
+
+      const priorShifts = shifts.filter(s => s.id !== activeRecordRaw.id);
+      if (priorShifts.length) {
+        const avg = priorShifts.reduce((a, s) => a + s.perHour, 0) / priorShifts.length;
+        if (avg !== 0) {
+          const diffPct = Math.round(((activeRecordRaw.perHour - avg) / Math.abs(avg)) * 100);
+          const up = diffPct >= 0;
+          compareColor = up ? '#CBFF4D' : '#FF9E8F';
+          compareBadgeText = lang === 'th'
+            ? (up ? `สูงกว่าค่าเฉลี่ยของคุณ ${Math.abs(diffPct)}%` : `ต่ำกว่าค่าเฉลี่ยของคุณ ${Math.abs(diffPct)}%`)
+            : (up ? `${Math.abs(diffPct)}% above your average` : `${Math.abs(diffPct)}% below your average`);
+        }
+      }
+    }
+
+    const exportState = this.state.exportState;
+    const exportIsError = exportState === 'error';
+    const exportIsNotError = exportState !== 'error';
+    const exportIsLoading = exportState === 'loading';
+    const exportBtnLabel = exportIsLoading ? t.loadingExport : t.btnExport;
+
+    const lineConnected = this.state.lineConnected;
+
+    return {
+      t, lang, isDesktop, isMobile: !isDesktop,
+      screenIsHome, screenIsCalc, screenIsSummary, screenIsHistory,
+      screenTitle: screenTitles[screen] || '',
+      navActiveHome: screenIsHome, navInactiveHome: !screenIsHome,
+      navActiveCalc: screenIsCalc, navInactiveCalc: !screenIsCalc,
+      navActiveHistory: screenIsHistory, navInactiveHistory: !screenIsHistory,
+      langButtonLabel: lang === 'th' ? 'EN' : 'ไทย',
+      onToggleLang: this.onToggleLang,
+      goHome: this.goHome, goCalc: this.goCalc, goHistory: this.goHistory,
+
+      hasShifts, hasMoreThanThree, recentShifts, allShiftsDisplay,
+      avgPerHourFmt: this.fmtBaht(avgPerHour), basedOnShiftsText,
+      ctaLabel: hasShifts ? t.ctaStart : t.ctaStartFirst,
+
+      showLineIntegration, onToggleLine: this.onToggleLine,
+      lineTrackColor: lineConnected ? '#CBFF4D' : '#2A322C',
+      lineKnobLeft: lineConnected ? '22px' : '3px',
+
+      form,
+      onFieldChange: this.onFieldChange, onSubmitCalc: this.onSubmitCalc,
+      fieldErrors,
+      incomeBorder: errBorder('income'), distanceBorder: errBorder('distance'), hoursBorder: errBorder('hours'), fuelBorder: errBorder('fuel'),
+      previewColor, previewNetFmt: this.fmtBaht(preview.net),
+
+      activeRecord, activeRecordSaved: this.state.activeRecordSaved,
+      heroColor, heroBg, heroBorder, isLoss, compareBadgeText, compareColor,
+      onBackFromSummary: this.onBackFromSummary, onSaveShift: this.onSaveShift, onStartNew: this.onStartNew, onDeleteRecord: this.onDeleteRecord,
+
+      exportIsError, exportIsNotError, exportIsLoading, exportBtnLabel,
+      onExport: this.onExport, onRetryExport: this.onRetryExport, onBackFromError: this.onBackFromError,
+
+      toast: this.state.toast, toastBottom: isDesktop ? '28px' : '86px',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
