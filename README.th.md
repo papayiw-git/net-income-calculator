@@ -63,7 +63,7 @@
 
 | หน้าหลัก | คำนวณรายได้ | เดสก์ท็อป |
 | --- | --- | --- |
-| ![หน้าหลักคุ้มกะ](screenshots/net-income-calculator-home.png) | ![หน้าคำนวณคุ้มกะ](screenshots/net-income-calculator-calculate.png) | ![เดสก์ท็อปคุ้มกะ](screenshots/net-income-calculator-desktop.png) |
+| ![หน้าหลักคุ้มกะ](screenshots/net-income-calculator-home-th.png) | ![หน้าคำนวณคุ้มกะ](screenshots/net-income-calculator-calculate-th.png) | ![เดสก์ท็อปคุ้มกะ](screenshots/net-income-calculator-desktop-th.png) |
 
 ## คลังโค้ด
 
